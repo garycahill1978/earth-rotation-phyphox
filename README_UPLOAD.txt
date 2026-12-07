@@ -1,39 +1,31 @@
 GITHUB PAGES UPDATE — Earth's Rotation with phyphox
-7 December 2026
+Final student-facing experiment titles and filenames
 
-Upload all files in this archive to the existing repository root for:
+Copy the files in this ZIP to the root of your existing GitHub Pages repository:
   https://garycahill1978.github.io/earth-rotation-phyphox/
 
-IMPORTANT: Do NOT delete the repo's existing pictures, other pages or diagrams.
-The updated index.html still refers to these existing assets:
-  phone and earth.png
-  earthrotation.png
-  ABBA.png
-  murata_Photo.png
-  phones_murata_with_x_control_cleanlabels.png
-  allan_deviation_with_pixel9a_uptick.png
-  murata.html
+IMPORTANT: Keep the images, murata.html and other existing repository files.
+This package updates the homepage and adds the two renamed experiment files and QR codes.
 
-Included:
-  index.html — updated existing homepage; replaces old platform-specific beta links
-  Earth_Rotation_Universal.phyphox — last working guided ABBA file (XML 1.21; optional magnetometer)
-  Sensor_Stability_Laboratory.phyphox — experimental stability laboratory, sensor streams, Allan analysis
-  Earth_Rotation_Direct_QR.png / .svg — points to https://garycahill1978.github.io/earth-rotation-phyphox/Earth_Rotation_Universal.phyphox
-  Sensor_Stability_Lab_Direct_QR.png / .svg — points to https://garycahill1978.github.io/earth-rotation-phyphox/Sensor_Stability_Laboratory.phyphox
+EXPERIMENTS
+  Earth_Rotation_Challenge.phyphox    Displays "Earth Rotation Challenge" in phyphox.
+  Sensor_Stability_Laboratory.phyphox  Displays "Sensor Stability Laboratory" in phyphox.
 
-The QR codes and phyphox:// direct-open link require the .phyphox files to be
-uploaded to the repository root under exactly these file names. Until those
-files are online, the new QR codes will not load the experiment.
+WEBSITE
+  index.html  Updated download links and direct-open link to the new Earth Rotation Challenge filename.
 
-Testing after upload:
-  1. Visit https://garycahill1978.github.io/earth-rotation-phyphox/ and refresh the browser.
-  2. Open each HTTPS .phyphox download URL and verify it returns the XML file,
-     not a GitHub error page or a web page with a download link.
-  3. In phyphox 1.3.0+, use Add Experiment → Scan QR to scan the main code.
-  4. Check compass arrow, initial grey progress bar, 15 s ABBA stages, results.
-  5. Confirm the iPhone too before saying the final graphic experiment has
-     been tested on both platforms. This build is confirmed on Pixel 9a.
-  6. Treat Sensor Stability Laboratory as experimental pending more validation.
+QR CODES
+  Earth_Rotation_Direct_QR.png / .svg  ->  https://garycahill1978.github.io/earth-rotation-phyphox/Earth_Rotation_Challenge.phyphox
+  Sensor_Stability_Lab_Direct_QR.png / .svg  ->  https://garycahill1978.github.io/earth-rotation-phyphox/Sensor_Stability_Laboratory.phyphox
 
-Please do not delete the original beta data provenance from the paper; the new
-page retains that context for the published iPhone measurements.
+IMPORTANT NOTES
+  The QR codes resolve only after these exact .phyphox files have been uploaded.
+  Scan QR codes from inside phyphox (Add Experiment -> Scan QR code).
+  Retain the former iPhone beta provenance in the research results.
+  Prefer normal phyphox 1.3.0+ for the current classroom experiment.
+  Treat the Sensor Stability Laboratory as an optional research/teaching tool.
+  The existing contents and analyses of both experiments have not been changed,
+  only their internal display names.
+
+Verify the website's direct-open button, both file downloads, and both QR codes
+on Android and iPhone before using the codes in printed teaching materials.

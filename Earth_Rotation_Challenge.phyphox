@@ -1,0 +1,874 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<phyphox version="1.21" locale="en">
+  <title>Earth Rotation Challenge</title>
+  <category>Gyroscope</category>
+  <description>Cross-platform Earth rotation ABBA measurement (phyphox 1.3.0+). Rotating magnetic-north compass with arrowhead; magnetic sensor optional. Without magnetometer, align the phone using another compass before starting. A grey progress track precedes blue progress at A1. ABBA measurements and analyses unchanged.</description>
+  <data-containers>
+    <container size="100000">ux</container>
+    <container size="100000">uy</container>
+    <container size="100000">uz</container>
+    <container size="100000">ut</container>
+    <container size="1" init="5">settleTime</container>
+    <container size="1" init="7">turnTime</container>
+    <container size="1" init="15">measureTime</container>
+    <container size="1">now</container>
+    <container size="1">A1s</container>
+    <container size="1">A1e</container>
+    <container size="1">rot1End</container>
+    <container size="1">B1s</container>
+    <container size="1">B1e</container>
+    <container size="1">B2s</container>
+    <container size="1">B2e</container>
+    <container size="1">rot2End</container>
+    <container size="1">A2s</container>
+    <container size="1">A2e</container>
+    <container size="1">abbaEnd</container>
+    <container size="1">stage</container>
+    <container size="1">nextBoundary</container>
+    <container size="1">countdown</container>
+    <container size="1">status</container>
+    <container size="100000">ut_A1</container>
+    <container size="100000">ux_A1</container>
+    <container size="100000">uy_A1</container>
+    <container size="100000">uz_A1</container>
+    <container size="100000">ut_B1</container>
+    <container size="100000">ux_B1</container>
+    <container size="100000">uy_B1</container>
+    <container size="100000">uz_B1</container>
+    <container size="100000">ut_B2</container>
+    <container size="100000">ux_B2</container>
+    <container size="100000">uy_B2</container>
+    <container size="100000">uz_B2</container>
+    <container size="100000">ut_A2</container>
+    <container size="100000">ux_A2</container>
+    <container size="100000">uy_A2</container>
+    <container size="100000">uz_A2</container>
+    <container size="1">mux_A1</container>
+    <container size="1">muy_A1</container>
+    <container size="1">muz_A1</container>
+    <container size="1">mux_B1</container>
+    <container size="1">muy_B1</container>
+    <container size="1">muz_B1</container>
+    <container size="1">mux_B2</container>
+    <container size="1">muy_B2</container>
+    <container size="1">muz_B2</container>
+    <container size="1">mux_A2</container>
+    <container size="1">muy_A2</container>
+    <container size="1">muz_A2</container>
+    <container size="1">ydeg_A1</container>
+    <container size="1">ydeg_B1</container>
+    <container size="1">ydeg_B2</container>
+    <container size="1">ydeg_A2</container>
+    <container size="1">dX</container>
+    <container size="1">dY</container>
+    <container size="1">dZ</container>
+    <container size="1">dY_ready</container>
+    <container size="1">signStatus</container>
+    <container size="1" init="-1">startAt</container>
+    <container size="1">magHeading</container>
+    <container size="1">headingError</container>
+    <container size="1" init="1">vis_preflight</container>
+    <container size="1" init="1">vis_preplay</container>
+    <container size="1">vis_begin</container>
+    <container size="1">magX</container>
+    <container size="1">magY</container>
+    <container size="1">magZ</container>
+    <container size="1">magH</container>
+    <container size="1">magNorm</container>
+    <container size="5000">motion_dev_A1</container>
+    <container size="1">motion_max_A1</container>
+    <container size="5000">motion_dev_B1</container>
+    <container size="1">motion_max_B1</container>
+    <container size="5000">motion_dev_B2</container>
+    <container size="1">motion_max_B2</container>
+    <container size="5000">motion_dev_A2</container>
+    <container size="1">motion_max_A2</container>
+    <container size="5000">motion_maxima</container>
+    <container size="1">motion_peak</container>
+    <container size="1">vis_active</container>
+    <container size="1">latEstimate</container>
+    <container size="1">vis_lat_valid</container>
+    <container size="1">vis_lat_invalid</container>
+    <container size="1" init="1">vis_arrow_up</container>
+    <container size="1" init="0">vis_arrow_down</container>
+    <container size="1" init="1">vis_north</container>
+    <container size="1" init="0">vis_done</container>
+    <container size="1" init="-1">totalTimeLeft</container>
+    <container size="1" init="-1">stageTimeLeft</container>
+    <container size="1">stageTmp_15</container>
+    <container size="1">stageTmp_20</container>
+    <container size="1">stageTmp_27</container>
+    <container size="1">stageTmp_42</container>
+    <container size="1">stageTmp_57</container>
+    <container size="1">stageTmp_62</container>
+    <container size="1">stageTmp_69</container>
+    <container size="1">stageTmp_84</container>
+    <container size="1" init="0">vis_turn</container>
+  <container size="1">vis_compass_v13</container><container size="1" init="0">abba_progress_v13</container><container size="1" init="0">vis_progress_active_v13</container></data-containers>
+  <input>
+    <sensor type="magnetic_field" rate="10" rateStrategy="request" ignoreUnavailable="true">
+      <output component="x">magX</output>
+      <output component="y">magY</output>
+      <output component="z">magZ</output>
+    </sensor>
+    <sensor type="gyroscope" rate="100" rateStrategy="request" preferUncalibrated="true">
+      <output component="x">ux</output>
+      <output component="y">uy</output>
+      <output component="z">uz</output>
+      <output component="t">ut</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="MEASURE">
+      <info label="EARTH ROTATION" size="1.8" align="center" bold="true"/>
+      <horizontal spacing="0.7" visibility="vis_compass_v13">
+  <stack weight="2">
+    <geometry shape="circle" aspectRatio="1" centerX="0.5" centerY="0.5" radius="0.455" color="F8FAFC" lineColor="94A3B8" lineWidth="0.012"/>
+    <scale shape="circular" aspectRatio="1" min="0" max="360" ticStep="30" minorTics="2" valueEvery="0" color="64748B" lineWidth="0.005" radius="0.43" ticLength="-0.045" minorTicLength="-0.018"/>
+    <transform originX="0.5" originY="0.5">
+      <input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
+      <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.68" endX="0.5" endY="0.13" lineColor="E0473C" lineWidth="0.035"/>
+    </transform>
+    <transform originX="0.5" originY="0.5"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
+      <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.13" endX="0.450" endY="0.205" lineColor="E0473C" lineWidth="0.030"/></transform><transform originX="0.5" originY="0.5"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
+      <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.13" endX="0.550" endY="0.205" lineColor="E0473C" lineWidth="0.030"/></transform><geometry shape="circle" aspectRatio="1" radius="0.035" color="334155"/>
+  </stack>
+  <vertical weight="3" spacing="0.6">
+    <info label="MAGNETIC NORTH" bold="true" size="1.05" align="center"/>
+    <value label="HEADING" unit="°" precision="0" size="1.4"><input>magHeading</input></value>
+    <info label="Red needle: north. Up in A, down in B." size="0.9" align="center"/>
+  </vertical>
+</horizontal><info label="No compass reading? Align north using a separate compass." size="0.85" align="center" visibility="vis_preflight"/><info label="↑" size="3.6" align="center" bold="true" visibility="vis_arrow_up"/>
+      <info label="↓" size="3.6" align="center" bold="true" visibility="vis_arrow_down"/>
+      <info label="NORTH" size="2.1" align="center" bold="true"/>
+      <info label="↻ 180°" size="2.5" align="center" bold="true" visibility="vis_turn"/>
+      <info label="KEEP SCREEN FACING UP" size="1.2" align="center" bold="true" visibility="vis_turn"/>
+      <info label="✓ FINISHED" size="1.9" align="center" bold="true" visibility="vis_done"/>
+      <value label="STAGE" size="1.55" precision="0">
+        <input>totalTimeLeft</input>
+        <map min="-2" max="-0.5">READY</map>
+        <map min="0" max="0.5">DONE</map>
+        <map min="0.5" max="20.5">A2</map>
+        <map min="20.5" max="27.5">TURN BACK</map>
+        <map min="27.5" max="42.5">B2</map>
+        <map min="42.5" max="62.5">B1</map>
+        <map min="62.5" max="69.5">TURN</map>
+        <map min="69.5" max="89.5">A1</map>
+      </value>
+      <value label="ACTION" size="1.4" precision="0">
+        <input>totalTimeLeft</input>
+        <map min="-2" max="-0.5">POINT NORTH</map>
+        <map min="0" max="0.5">SEE RESULTS</map>
+        <map min="0.5" max="15.5">MEASURING</map>
+        <map min="15.5" max="20.5">SETTLING</map>
+        <map min="20.5" max="27.5">TURN BACK 180°</map>
+        <map min="27.5" max="57.5">MEASURING</map>
+        <map min="57.5" max="62.5">SETTLING</map>
+        <map min="62.5" max="69.5">TURN 180°</map>
+        <map min="69.5" max="84.5">MEASURING</map>
+        <map min="84.5" max="89.5">SETTLING</map>
+      </value>
+      <horizontal spacing="0"><info label=" " weight="2.000000" size="0.8" align="center" bold="true"/><info label="A1" weight="17.142857" size="0.8" align="center" bold="true"/><info label="TURN" weight="8.000000" size="0.8" align="center" bold="true"/><info label="B1" weight="22.857143" size="0.8" align="center" bold="true"/><info label="B2" weight="17.142857" size="0.8" align="center" bold="true"/><info label="TURN" weight="8.000000" size="0.8" align="center" bold="true"/><info label="A2" weight="22.857143" size="0.8" align="center" bold="true"/><info label=" " weight="2.000000" size="0.8" align="center" bold="true"/></horizontal><stack>
+  <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0.02" color="E2E8F0"/>
+  <transform originX="0.02" originY="0.5" visibility="vis_progress_active_v13">
+    <input as="scaleX" min="0" max="1" mapMin="0" mapMax="1" clamp="true">abba_progress_v13</input>
+    <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0.02" color="2563EB"/>
+  </transform>
+<geometry shape="line" aspectRatio="11" startX="0.1914286" endX="0.1914286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.2714286" endX="0.2714286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.5000000" endX="0.5000000" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.6714286" endX="0.6714286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.7514286" endX="0.7514286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/></stack><value label="MAGNETIC HEADING" size="1.9" precision="0" unit="°" visibility="vis_preflight">
+        <input>magHeading</input>
+      </value>
+      <button label="BEGIN MEASUREMENT" visibility="vis_preflight">
+        <input type="buffer">now</input>
+        <output>startAt</output>
+      </button>
+      <value label="STAGE TIME LEFT" size="2.1" precision="0" unit="s">
+        <input>stageTimeLeft</input>
+        <map max="-0.5">PRESS BEGIN</map>
+      </value>
+      </view>
+    <view label="RESULTS">
+      <info label="EARTH ROTATION - RESULTS" size="1.35" align="center" bold="true"/>
+      <info label="Complete the measurement to see results." size="1.05" align="center" visibility="vis_preflight"/>
+      <value label="MEASURED REVERSAL" size="2.8" precision="6" unit="°/s" visibility="status">
+        <input>dY_ready</input>
+      </value>
+      <separator height="0.4"/>
+      <value label="ESTIMATED LATITUDE (N or S)" size="2.1" precision="1" unit="°" visibility="vis_lat_valid">
+        <input>latEstimate</input>
+      </value>
+      <info label="LATITUDE ESTIMATE UNAVAILABLE" size="1.15" align="center" visibility="vis_lat_invalid"/>
+      <info label="Approximate; hemisphere cannot be determined." size="1.0" align="center" visibility="vis_lat_valid"/>
+      <separator height="0.4"/>
+      <value label="X-AXIS REVERSAL (CONTROL)" size="1.4" precision="6" unit="°/s" visibility="status">
+        <input>dX</input>
+      </value>
+      <value label="Z-AXIS REVERSAL (CONTROL)" size="1.4" precision="6" unit="°/s" visibility="status">
+        <input>dZ</input>
+      </value>
+      <separator height="0.4"/>
+      <value label="MOTION CHECK" size="1.5" precision="1" visibility="status">
+        <input>motion_peak</input>
+        <map min="0" max="0.5">NO LARGE MOVEMENT</map>
+        <map min="0.50000001">⚠ POSSIBLE MOVEMENT</map>
+      </value>
+      <info label="Motion warning is provisional; result is shown either way." size="1.0" align="center" visibility="status"/>
+    </view>
+    <view label="TRACE">
+      <info label="RAW GYROSCOPE · Y AXIS" size="1.25" align="center" bold="true"/>
+      <graph label="Angular velocity" labelX="Time" unitX="s" labelY="Angular velocity" unitY="rad/s" aspectRatio="1.55" partialUpdate="true" lineWidth="1.0">
+        <input axis="x">ut</input>
+        <input axis="y">uy</input>
+      </graph>
+      <info label="Full-rate recording; tap graph to zoom." align="center" size="1.0"/>
+    </view>
+  </views>
+  <analysis sleep="0.25">
+    <timer>
+      <output clear="false">now</output>
+    </timer>
+    <formula formula="[1]+[2]">
+      <output>A1s</output>
+      <input clear="false">startAt</input>
+      <input clear="false">settleTime</input>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">A1s</input>
+      <input clear="false">measureTime</input>
+      <output>A1e</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">A1e</input>
+      <input clear="false">turnTime</input>
+      <output>rot1End</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">rot1End</input>
+      <input clear="false">settleTime</input>
+      <output>B1s</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">B1s</input>
+      <input clear="false">measureTime</input>
+      <output>B1e</output>
+    </formula>
+    <formula formula="[1]">
+      <input clear="false">B1e</input>
+      <output>B2s</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">B2s</input>
+      <input clear="false">measureTime</input>
+      <output>B2e</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">B2e</input>
+      <input clear="false">turnTime</input>
+      <output>rot2End</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">rot2End</input>
+      <input clear="false">settleTime</input>
+      <output>A2s</output>
+    </formula>
+    <formula formula="[1]+[2]">
+      <input clear="false">A2s</input>
+      <input clear="false">measureTime</input>
+      <output>A2e</output>
+    </formula>
+    <formula formula="[1]">
+      <input clear="false">A2e</input>
+      <output>abbaEnd</output>
+    </formula>
+    <formula formula="0">
+      <output>stage</output>
+    </formula>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">A1s</input>
+      <input as="true" type="value">1</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">A1e</input>
+      <input as="true" type="value">2</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">rot1End</input>
+      <input as="true" type="value">3</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">B1s</input>
+      <input as="true" type="value">4</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">B1e</input>
+      <input as="true" type="value">5</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">B2e</input>
+      <input as="true" type="value">6</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">rot2End</input>
+      <input as="true" type="value">7</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">A2s</input>
+      <input as="true" type="value">8</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">A2e</input>
+      <input as="true" type="value">9</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <if greater="true">
+      <input as="a" type="value">0</input>
+      <input as="b" clear="false">startAt</input>
+      <input as="true" type="value">-1</input>
+      <input as="false" clear="false">stage</input>
+      <output as="result">stage</output>
+    </if>
+    <formula formula="1-max(0,min(1,[1]-27))*max(0,min(1,70-[1]))">
+      <input clear="false">totalTimeLeft</input>
+      <output>vis_arrow_up</output>
+    </formula>
+    <formula formula="max(0,min(1,[1]-27))*max(0,min(1,70-[1]))">
+      <input clear="false">totalTimeLeft</input>
+      <output>vis_arrow_down</output>
+    </formula>
+    <formula formula="max(0,min(1,9-[1]))">
+      <input clear="false">stage</input>
+      <output>vis_north</output>
+    </formula>
+    <formula formula="max(0,1-abs([1]-9))">
+      <input clear="false">stage</input>
+      <output>vis_done</output>
+    </formula>
+    <formula formula="ceil(max(0,[1]-[2]))">
+      <input clear="false">abbaEnd</input>
+      <input clear="false">now</input>
+      <output>totalTimeLeft</output>
+    </formula>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">-1</input>
+      <input as="true" type="value">-1</input>
+      <input as="false" clear="false">totalTimeLeft</input>
+      <output as="result">totalTimeLeft</output>
+    </if>
+    <formula formula="max(0,[1])">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTimeLeft</output>
+    </formula>
+    <formula formula="[1]-15">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_15</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">15</input>
+      <input as="true" clear="false">stageTmp_15</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-20">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_20</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">20</input>
+      <input as="true" clear="false">stageTmp_20</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-27">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_27</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">27</input>
+      <input as="true" clear="false">stageTmp_27</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-42">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_42</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">42</input>
+      <input as="true" clear="false">stageTmp_42</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-57">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_57</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">57</input>
+      <input as="true" clear="false">stageTmp_57</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-62">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_62</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">62</input>
+      <input as="true" clear="false">stageTmp_62</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-69">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_69</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">69</input>
+      <input as="true" clear="false">stageTmp_69</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]-84">
+      <input clear="false">totalTimeLeft</input>
+      <output>stageTmp_84</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">84</input>
+      <input as="true" clear="false">stageTmp_84</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">totalTimeLeft</input>
+      <input as="b" type="value">-1</input>
+      <input as="true" type="value">-1</input>
+      <input as="false" clear="false">stageTimeLeft</input>
+      <output as="result">stageTimeLeft</output>
+    </if>
+    <formula formula="[1]">
+      <input clear="false">A1s</input>
+      <output>nextBoundary</output>
+    </formula>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">1</input>
+      <input as="true" clear="false">A1e</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">2</input>
+      <input as="true" clear="false">rot1End</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">3</input>
+      <input as="true" clear="false">B1s</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">4</input>
+      <input as="true" clear="false">B1e</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">5</input>
+      <input as="true" clear="false">B2e</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">6</input>
+      <input as="true" clear="false">rot2End</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">7</input>
+      <input as="true" clear="false">A2s</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">8</input>
+      <input as="true" clear="false">A2e</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">9</input>
+      <input as="true" clear="false">A2e</input>
+      <input as="false" clear="false">nextBoundary</input>
+      <output as="result">nextBoundary</output>
+    </if>
+    <formula formula="ceil(max(0,[1]-[2]))">
+      <input clear="false">nextBoundary</input>
+      <input clear="false">now</input>
+      <output>countdown</output>
+    </formula>
+    <if equal="true">
+      <input as="a" clear="false">stage</input>
+      <input as="b" type="value">-1</input>
+      <input as="true" type="value">-1</input>
+      <input as="false" clear="false">countdown</input>
+      <output as="result">countdown</output>
+    </if>
+    <formula formula="0">
+      <output>status</output>
+    </formula>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">abbaEnd</input>
+      <input as="true" type="value">1</input>
+      <input as="false" clear="false">status</input>
+      <output as="result">status</output>
+    </if>
+    <rangefilter>
+      <input clear="false">ut</input>
+      <input as="min" clear="false">A1s</input>
+      <input as="max" clear="false">A1e</input>
+      <input clear="false">ux</input>
+      <input clear="false">uy</input>
+      <input clear="false">uz</input>
+      <output>ut_A1</output>
+      <output>ux_A1</output>
+      <output>uy_A1</output>
+      <output>uz_A1</output>
+    </rangefilter>
+    <average>
+      <input clear="false">ux_A1</input>
+      <output as="average">mux_A1</output>
+    </average>
+    <average>
+      <input clear="false">uy_A1</input>
+      <output as="average">muy_A1</output>
+    </average>
+    <average>
+      <input clear="false">uz_A1</input>
+      <output as="average">muz_A1</output>
+    </average>
+    <formula formula="57.29577951308232*[1]">
+      <input clear="false">muy_A1</input>
+      <output>ydeg_A1</output>
+    </formula>
+    <rangefilter>
+      <input clear="false">ut</input>
+      <input as="min" clear="false">B1s</input>
+      <input as="max" clear="false">B1e</input>
+      <input clear="false">ux</input>
+      <input clear="false">uy</input>
+      <input clear="false">uz</input>
+      <output>ut_B1</output>
+      <output>ux_B1</output>
+      <output>uy_B1</output>
+      <output>uz_B1</output>
+    </rangefilter>
+    <average>
+      <input clear="false">ux_B1</input>
+      <output as="average">mux_B1</output>
+    </average>
+    <average>
+      <input clear="false">uy_B1</input>
+      <output as="average">muy_B1</output>
+    </average>
+    <average>
+      <input clear="false">uz_B1</input>
+      <output as="average">muz_B1</output>
+    </average>
+    <formula formula="57.29577951308232*[1]">
+      <input clear="false">muy_B1</input>
+      <output>ydeg_B1</output>
+    </formula>
+    <rangefilter>
+      <input clear="false">ut</input>
+      <input as="min" clear="false">B2s</input>
+      <input as="max" clear="false">B2e</input>
+      <input clear="false">ux</input>
+      <input clear="false">uy</input>
+      <input clear="false">uz</input>
+      <output>ut_B2</output>
+      <output>ux_B2</output>
+      <output>uy_B2</output>
+      <output>uz_B2</output>
+    </rangefilter>
+    <average>
+      <input clear="false">ux_B2</input>
+      <output as="average">mux_B2</output>
+    </average>
+    <average>
+      <input clear="false">uy_B2</input>
+      <output as="average">muy_B2</output>
+    </average>
+    <average>
+      <input clear="false">uz_B2</input>
+      <output as="average">muz_B2</output>
+    </average>
+    <formula formula="57.29577951308232*[1]">
+      <input clear="false">muy_B2</input>
+      <output>ydeg_B2</output>
+    </formula>
+    <rangefilter>
+      <input clear="false">ut</input>
+      <input as="min" clear="false">A2s</input>
+      <input as="max" clear="false">A2e</input>
+      <input clear="false">ux</input>
+      <input clear="false">uy</input>
+      <input clear="false">uz</input>
+      <output>ut_A2</output>
+      <output>ux_A2</output>
+      <output>uy_A2</output>
+      <output>uz_A2</output>
+    </rangefilter>
+    <average>
+      <input clear="false">ux_A2</input>
+      <output as="average">mux_A2</output>
+    </average>
+    <average>
+      <input clear="false">uy_A2</input>
+      <output as="average">muy_A2</output>
+    </average>
+    <average>
+      <input clear="false">uz_A2</input>
+      <output as="average">muz_A2</output>
+    </average>
+    <formula formula="57.29577951308232*[1]">
+      <input clear="false">muy_A2</input>
+      <output>ydeg_A2</output>
+    </formula>
+    <formula formula="57.29577951308232*((([1]+[2])/2)-(([3]+[4])/2))">
+      <input clear="false">mux_A1</input>
+      <input clear="false">mux_A2</input>
+      <input clear="false">mux_B1</input>
+      <input clear="false">mux_B2</input>
+      <output>dX</output>
+    </formula>
+    <formula formula="57.29577951308232*((([1]+[2])/2)-(([3]+[4])/2))">
+      <input clear="false">muy_A1</input>
+      <input clear="false">muy_A2</input>
+      <input clear="false">muy_B1</input>
+      <input clear="false">muy_B2</input>
+      <output>dY</output>
+    </formula>
+    <formula formula="57.29577951308232*((([1]+[2])/2)-(([3]+[4])/2))">
+      <input clear="false">muz_A1</input>
+      <input clear="false">muz_A2</input>
+      <input clear="false">muz_B1</input>
+      <input clear="false">muz_B2</input>
+      <output>dZ</output>
+    </formula>
+    <if greater="true" equal="true">
+      <input as="a" clear="false">now</input>
+      <input as="b" clear="false">abbaEnd</input>
+      <input as="true" clear="false">dY</input>
+      <input as="false" type="value">0</input>
+      <output as="result">dY_ready</output>
+    </if>
+    <formula formula="0">
+      <output>signStatus</output>
+    </formula>
+    <if greater="true">
+      <input as="a" clear="false">dY_ready</input>
+      <input as="b" type="value">0</input>
+      <input as="true" type="value">1</input>
+      <input as="false" type="value">-1</input>
+      <output as="result">signStatus</output>
+    </if>
+    <if equal="true">
+      <input as="a" clear="false">status</input>
+      <input as="b" type="value">0</input>
+      <input as="true" type="value">0</input>
+      <input as="false" clear="false">signStatus</input>
+      <output as="result">signStatus</output>
+    </if>
+    <formula formula="sqrt([1]^2+[2]^2)">
+      <input clear="false">magX</input>
+      <input clear="false">magY</input>
+      <output>magH</output>
+    </formula>
+    <formula formula="sqrt([1]^2+[2]^2+[3]^2)">
+      <input clear="false">magX</input>
+      <input clear="false">magY</input>
+      <input clear="false">magZ</input>
+      <output>magNorm</output>
+    </formula>
+    <formula formula="((atan2(-[1],[2])*180/3.141592653589793)%360+360)%360">
+      <output>magHeading</output>
+      <input clear="false">magX</input>
+      <input clear="false">magY</input>
+    </formula>
+    <formula formula="min([1],360-[1])">
+      <input clear="false">magHeading</input>
+      <output>headingError</output>
+    </formula>
+    <formula formula="max(0,1-abs([1]+1))">
+      <input clear="false">stage</input>
+      <output>vis_preflight</output>
+    </formula>
+    <formula formula="max(0,1-abs([1]+1))*max(0,1-min(1,[2]*4))">
+      <input clear="false">stage</input>
+      <input clear="false">now</input>
+      <output>vis_preplay</output>
+    </formula>
+    <formula formula="max(0,1-abs([1]+1))*min(1,max(0,([2]-0.25)*4))">
+      <input clear="false">stage</input>
+      <input clear="false">now</input>
+      <output>vis_begin</output>
+    </formula>
+    <formula formula="57.29577951308232*sqrt(([1_]-[4])^2+([2_]-[5])^2+([3_]-[6])^2)">
+      <input keep="true">ux_A1</input>
+      <input keep="true">uy_A1</input>
+      <input keep="true">uz_A1</input>
+      <input keep="true">mux_A1</input>
+      <input keep="true">muy_A1</input>
+      <input keep="true">muz_A1</input>
+      <output>motion_dev_A1</output>
+    </formula>
+    <max>
+      <input as="y" keep="true">motion_dev_A1</input>
+      <output as="max">motion_max_A1</output>
+    </max>
+    <formula formula="57.29577951308232*sqrt(([1_]-[4])^2+([2_]-[5])^2+([3_]-[6])^2)">
+      <input keep="true">ux_B1</input>
+      <input keep="true">uy_B1</input>
+      <input keep="true">uz_B1</input>
+      <input keep="true">mux_B1</input>
+      <input keep="true">muy_B1</input>
+      <input keep="true">muz_B1</input>
+      <output>motion_dev_B1</output>
+    </formula>
+    <max>
+      <input as="y" keep="true">motion_dev_B1</input>
+      <output as="max">motion_max_B1</output>
+    </max>
+    <formula formula="57.29577951308232*sqrt(([1_]-[4])^2+([2_]-[5])^2+([3_]-[6])^2)">
+      <input keep="true">ux_B2</input>
+      <input keep="true">uy_B2</input>
+      <input keep="true">uz_B2</input>
+      <input keep="true">mux_B2</input>
+      <input keep="true">muy_B2</input>
+      <input keep="true">muz_B2</input>
+      <output>motion_dev_B2</output>
+    </formula>
+    <max>
+      <input as="y" keep="true">motion_dev_B2</input>
+      <output as="max">motion_max_B2</output>
+    </max>
+    <formula formula="57.29577951308232*sqrt(([1_]-[4])^2+([2_]-[5])^2+([3_]-[6])^2)">
+      <input keep="true">ux_A2</input>
+      <input keep="true">uy_A2</input>
+      <input keep="true">uz_A2</input>
+      <input keep="true">mux_A2</input>
+      <input keep="true">muy_A2</input>
+      <input keep="true">muz_A2</input>
+      <output>motion_dev_A2</output>
+    </formula>
+    <max>
+      <input as="y" keep="true">motion_dev_A2</input>
+      <output as="max">motion_max_A2</output>
+    </max>
+    <append>
+      <input as="in" keep="true">motion_max_A1</input>
+      <input as="in" keep="true">motion_max_B1</input>
+      <input as="in" keep="true">motion_max_B2</input>
+      <input as="in" keep="true">motion_max_A2</input>
+      <output as="out">motion_maxima</output>
+    </append>
+    <max>
+      <input as="y" keep="true">motion_maxima</input>
+      <output as="max">motion_peak</output>
+    </max>
+    <formula formula="[1]+1">
+      <input clear="false">stage</input>
+      <output>vis_active</output>
+    </formula>
+    <formula formula="acos(min(1,max(0,[1]/0.0083561492)))*180/3.141592653589793">
+      <input clear="false">dY_ready</input>
+      <output>latEstimate</output>
+    </formula>
+    <formula formula="max(0,sign([1]))*max(0,sign(0.0083561492-[1]))*[2]">
+      <input clear="false">dY_ready</input>
+      <input clear="false">status</input>
+      <output>vis_lat_valid</output>
+    </formula>
+    <formula formula="max(0,[1]-[2])">
+      <input clear="false">status</input>
+      <input clear="false">vis_lat_valid</input>
+      <output>vis_lat_invalid</output>
+    </formula>
+    <formula formula="max(0,1-abs([1]-2))+max(0,1-abs([1]-6))">
+      <input clear="false">stage</input>
+      <output>vis_turn</output>
+    </formula>
+  <formula formula="min(1,max(0,1-abs([1]+1))+max(0,1-abs([1]-2))+max(0,1-abs([1]-6)))">
+    <input clear="false">stage</input>
+    <output>vis_compass_v13</output>
+</formula><formula formula="max(0,min(1,([1]-[2]-5)/84))*max(0,min(1,[3]+1))">
+    <output>abba_progress_v13</output>
+<input clear="false">now</input><input clear="false">startAt</input><input clear="false">stage</input></formula><formula formula="max(0,min(1,[1]))"><input clear="false">stage</input><output>vis_progress_active_v13</output></formula></analysis>
+  <export>
+    <set name="Class summary">
+      <data name="Measured Y reversal (deg/s)">dY_ready</data>
+      <data name="Estimated latitude magnitude (deg; N or S)">latEstimate</data>
+      <data name="Latitude estimate valid (1=yes)">vis_lat_valid</data>
+      <data name="X control reversal (deg/s)">dX</data>
+      <data name="Z control reversal (deg/s)">dZ</data>
+      <data name="A1 Y mean (deg/s)">ydeg_A1</data>
+      <data name="B1 Y mean (deg/s)">ydeg_B1</data>
+      <data name="B2 Y mean (deg/s)">ydeg_B2</data>
+      <data name="A2 Y mean (deg/s)">ydeg_A2</data>
+      <data name="Latest magnetic heading (deg)">magHeading</data>
+      <data name="Largest angular disturbance during A/B blocks (deg/s)">motion_peak</data>
+    </set>
+    <set name="Raw uncalibrated gyroscope">
+      <data name="Time (s)">ut</data>
+      <data name="X (rad/s)">ux</data>
+      <data name="Y (rad/s)">uy</data>
+      <data name="Z (rad/s)">uz</data>
+    </set>
+  </export>
+</phyphox>

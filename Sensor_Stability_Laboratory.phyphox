@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <phyphox version="1.21" locale="en">
-  <title>Sensor Stability Laboratory (v1.1 test)</title>
+  <title>Sensor Stability Laboratory</title>
   <category>Tools</category>
   <description>Record several sensors together; inspect any channel and calculate non-overlapping Allan deviation. A stationary, uninterrupted five-minute run is recommended. Uncalibrated streams are requested where supported; the operating system may supply a calibrated fallback. Experimental version: verify on your phone.</description>
   <data-containers>
