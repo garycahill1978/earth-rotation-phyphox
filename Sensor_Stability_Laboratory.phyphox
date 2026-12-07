@@ -1,0 +1,1273 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<phyphox version="1.21" locale="en">
+  <title>Sensor Stability Laboratory (v1.1 test)</title>
+  <category>Tools</category>
+  <description>Record several sensors together; inspect any channel and calculate non-overlapping Allan deviation. A stationary, uninterrupted five-minute run is recommended. Uncalibrated streams are requested where supported; the operating system may supply a calibrated fallback. Experimental version: verify on your phone.</description>
+  <data-containers>
+    <container size="45000">gy_c_t</container>
+    <container size="45000">gy_c_x</container>
+    <container size="45000">gy_c_y</container>
+    <container size="45000">gy_c_z</container>
+    <container size="45000">gy_u_t</container>
+    <container size="45000">gy_u_x</container>
+    <container size="45000">gy_u_y</container>
+    <container size="45000">gy_u_z</container>
+    <container size="45000">ac_c_t</container>
+    <container size="45000">ac_c_x</container>
+    <container size="45000">ac_c_y</container>
+    <container size="45000">ac_c_z</container>
+    <container size="45000">ac_u_t</container>
+    <container size="45000">ac_u_x</container>
+    <container size="45000">ac_u_y</container>
+    <container size="45000">ac_u_z</container>
+    <container size="45000">mg_c_t</container>
+    <container size="45000">mg_c_x</container>
+    <container size="45000">mg_c_y</container>
+    <container size="45000">mg_c_z</container>
+    <container size="45000">mg_u_t</container>
+    <container size="45000">mg_u_x</container>
+    <container size="45000">mg_u_y</container>
+    <container size="45000">mg_u_z</container>
+    <container size="45000">pr_t</container>
+    <container size="45000">pr_x</container>
+    <container size="45000">lx_t</container>
+    <container size="45000">lx_x</container>
+    <container size="1" init="4">pick_channel</container>
+    <container size="1" init="0">elapsed</container>
+    <container size="45000">sel_y_0</container>
+    <container size="45000">sel_y_1</container>
+    <container size="45000">sel_y_2</container>
+    <container size="45000">sel_y_3</container>
+    <container size="45000">sel_y_4</container>
+    <container size="45000">sel_y_5</container>
+    <container size="45000">sel_y_6</container>
+    <container size="45000">sel_y_7</container>
+    <container size="45000">sel_y_8</container>
+    <container size="45000">sel_y_9</container>
+    <container size="45000">sel_y_10</container>
+    <container size="45000">sel_y_11</container>
+    <container size="45000">sel_y_12</container>
+    <container size="45000">sel_y_13</container>
+    <container size="45000">sel_y_14</container>
+    <container size="45000">sel_y_15</container>
+    <container size="45000">sel_y_16</container>
+    <container size="45000">sel_y_17</container>
+    <container size="45000">sel_y_18</container>
+    <container size="45000">sel_y_19</container>
+    <container size="45000">sel_t_0</container>
+    <container size="45000">sel_t_1</container>
+    <container size="45000">sel_t_2</container>
+    <container size="45000">sel_t_3</container>
+    <container size="45000">sel_t_4</container>
+    <container size="45000">sel_t_5</container>
+    <container size="45000">sel_t_6</container>
+    <container size="45000">sel_t_7</container>
+    <container size="45000">sel_t_8</container>
+    <container size="45000">sel_t_9</container>
+    <container size="45000">sel_t_10</container>
+    <container size="45000">sel_t_11</container>
+    <container size="45000">sel_t_12</container>
+    <container size="45000">sel_t_13</container>
+    <container size="45000">sel_t_14</container>
+    <container size="45000">sel_t_15</container>
+    <container size="45000">sel_t_16</container>
+    <container size="45000">sel_t_17</container>
+    <container size="45000">sel_t_18</container>
+    <container size="45000">sel_t_19</container>
+    <container size="45000">selected_y_deg</container>
+    <container size="45000">selected_y</container>
+    <container size="45000">selected_t</container>
+    <container size="1">sample_count</container>
+    <container size="1">time_first</container>
+    <container size="1">time_last</container>
+    <container size="1">mean_dt</container>
+    <container size="1">selected_mean</container>
+    <container size="1">selected_sd</container>
+    <container size="1">a1_m</container>
+    <container size="1">a1_nfull</container>
+    <container size="1">a1_nkeep</container>
+    <container size="1">tau_1</container>
+    <container size="45000">a1_tr</container>
+    <container size="45000">a1_yr</container>
+    <container size="45000">a1_bt</container>
+    <container size="45000">a1_by</container>
+    <container size="1">a1_nm1</container>
+    <container size="45000">a1_b1</container>
+    <container size="45000">a1_b2</container>
+    <container size="45000">a1_dsq</container>
+    <container size="1">a1_msd</container>
+    <container size="1">sigma_1</container>
+    <container size="1">a2_m</container>
+    <container size="1">a2_nfull</container>
+    <container size="1">a2_nkeep</container>
+    <container size="1">tau_2</container>
+    <container size="45000">a2_tr</container>
+    <container size="45000">a2_yr</container>
+    <container size="45000">a2_bt</container>
+    <container size="45000">a2_by</container>
+    <container size="1">a2_nm1</container>
+    <container size="45000">a2_b1</container>
+    <container size="45000">a2_b2</container>
+    <container size="45000">a2_dsq</container>
+    <container size="1">a2_msd</container>
+    <container size="1">sigma_2</container>
+    <container size="1">a5_m</container>
+    <container size="1">a5_nfull</container>
+    <container size="1">a5_nkeep</container>
+    <container size="1">tau_5</container>
+    <container size="45000">a5_tr</container>
+    <container size="45000">a5_yr</container>
+    <container size="45000">a5_bt</container>
+    <container size="45000">a5_by</container>
+    <container size="1">a5_nm1</container>
+    <container size="45000">a5_b1</container>
+    <container size="45000">a5_b2</container>
+    <container size="45000">a5_dsq</container>
+    <container size="1">a5_msd</container>
+    <container size="1">sigma_5</container>
+    <container size="1">a10_m</container>
+    <container size="1">a10_nfull</container>
+    <container size="1">a10_nkeep</container>
+    <container size="1">tau_10</container>
+    <container size="45000">a10_tr</container>
+    <container size="45000">a10_yr</container>
+    <container size="45000">a10_bt</container>
+    <container size="45000">a10_by</container>
+    <container size="1">a10_nm1</container>
+    <container size="45000">a10_b1</container>
+    <container size="45000">a10_b2</container>
+    <container size="45000">a10_dsq</container>
+    <container size="1">a10_msd</container>
+    <container size="1">sigma_10</container>
+    <container size="1">a15_m</container>
+    <container size="1">a15_nfull</container>
+    <container size="1">a15_nkeep</container>
+    <container size="1">tau_15</container>
+    <container size="45000">a15_tr</container>
+    <container size="45000">a15_yr</container>
+    <container size="45000">a15_bt</container>
+    <container size="45000">a15_by</container>
+    <container size="1">a15_nm1</container>
+    <container size="45000">a15_b1</container>
+    <container size="45000">a15_b2</container>
+    <container size="45000">a15_dsq</container>
+    <container size="1">a15_msd</container>
+    <container size="1">sigma_15</container>
+    <container size="1">a20_m</container>
+    <container size="1">a20_nfull</container>
+    <container size="1">a20_nkeep</container>
+    <container size="1">tau_20</container>
+    <container size="45000">a20_tr</container>
+    <container size="45000">a20_yr</container>
+    <container size="45000">a20_bt</container>
+    <container size="45000">a20_by</container>
+    <container size="1">a20_nm1</container>
+    <container size="45000">a20_b1</container>
+    <container size="45000">a20_b2</container>
+    <container size="45000">a20_dsq</container>
+    <container size="1">a20_msd</container>
+    <container size="1">sigma_20</container>
+    <container size="1">a30_m</container>
+    <container size="1">a30_nfull</container>
+    <container size="1">a30_nkeep</container>
+    <container size="1">tau_30</container>
+    <container size="45000">a30_tr</container>
+    <container size="45000">a30_yr</container>
+    <container size="45000">a30_bt</container>
+    <container size="45000">a30_by</container>
+    <container size="1">a30_nm1</container>
+    <container size="45000">a30_b1</container>
+    <container size="45000">a30_b2</container>
+    <container size="45000">a30_dsq</container>
+    <container size="1">a30_msd</container>
+    <container size="1">sigma_30</container>
+    <container size="1">a45_m</container>
+    <container size="1">a45_nfull</container>
+    <container size="1">a45_nkeep</container>
+    <container size="1">tau_45</container>
+    <container size="45000">a45_tr</container>
+    <container size="45000">a45_yr</container>
+    <container size="45000">a45_bt</container>
+    <container size="45000">a45_by</container>
+    <container size="1">a45_nm1</container>
+    <container size="45000">a45_b1</container>
+    <container size="45000">a45_b2</container>
+    <container size="45000">a45_dsq</container>
+    <container size="1">a45_msd</container>
+    <container size="1">sigma_45</container>
+    <container size="20">allan_tau</container>
+    <container size="20">allan_sigma</container>
+  </data-containers>
+  <input>
+    <sensor type="gyroscope" rate="50" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="false">
+      <output component="x">gy_c_x</output>
+      <output component="y">gy_c_y</output>
+      <output component="z">gy_c_z</output>
+      <output component="t">gy_c_t</output>
+    </sensor>
+    <sensor type="gyroscope" rate="50" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="true">
+      <output component="x">gy_u_x</output>
+      <output component="y">gy_u_y</output>
+      <output component="z">gy_u_z</output>
+      <output component="t">gy_u_t</output>
+    </sensor>
+    <sensor type="accelerometer" rate="25" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="false">
+      <output component="x">ac_c_x</output>
+      <output component="y">ac_c_y</output>
+      <output component="z">ac_c_z</output>
+      <output component="t">ac_c_t</output>
+    </sensor>
+    <sensor type="accelerometer" rate="25" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="true">
+      <output component="x">ac_u_x</output>
+      <output component="y">ac_u_y</output>
+      <output component="z">ac_u_z</output>
+      <output component="t">ac_u_t</output>
+    </sensor>
+    <sensor type="magnetic_field" rate="20" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="false">
+      <output component="x">mg_c_x</output>
+      <output component="y">mg_c_y</output>
+      <output component="z">mg_c_z</output>
+      <output component="t">mg_c_t</output>
+    </sensor>
+    <sensor type="magnetic_field" rate="20" rateStrategy="request" ignoreUnavailable="true" preferUncalibrated="true">
+      <output component="x">mg_u_x</output>
+      <output component="y">mg_u_y</output>
+      <output component="z">mg_u_z</output>
+      <output component="t">mg_u_t</output>
+    </sensor>
+    <sensor type="pressure" rate="5" rateStrategy="request" ignoreUnavailable="true">
+      <output component="x">pr_x</output>
+      <output component="t">pr_t</output>
+    </sensor>
+    <sensor type="light" rate="5" rateStrategy="request" ignoreUnavailable="true">
+      <output component="x">lx_x</output>
+      <output component="t">lx_t</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="RECORD">
+      <info label="SENSOR STABILITY" size="1.7" align="center" bold="true"/>
+      <info label="Place phone flat and still. Press START and leave untouched for 5 minutes." size="1.05" align="center"/>
+      <info label="Records all available sensors together. Use the other tabs to inspect the data." size="1.0" align="center"/>
+      <dropdown label="CHANNEL TO INSPECT" default="4">
+        <output>pick_channel</output>
+        <map value="0">Gyroscope X · calibrated (°/s)</map>
+        <map value="1">Gyroscope Y · calibrated (°/s)</map>
+        <map value="2">Gyroscope Z · calibrated (°/s)</map>
+        <map value="3">Gyroscope X · uncal preferred (°/s)</map>
+        <map value="4">Gyroscope Y · uncal preferred (°/s)</map>
+        <map value="5">Gyroscope Z · uncal preferred (°/s)</map>
+        <map value="6">Accelerometer X · calibrated (m/s²)</map>
+        <map value="7">Accelerometer Y · calibrated (m/s²)</map>
+        <map value="8">Accelerometer Z · calibrated (m/s²)</map>
+        <map value="9">Accelerometer X · uncal preferred (m/s²)</map>
+        <map value="10">Accelerometer Y · uncal preferred (m/s²)</map>
+        <map value="11">Accelerometer Z · uncal preferred (m/s²)</map>
+        <map value="12">Magnetometer X · calibrated (µT)</map>
+        <map value="13">Magnetometer Y · calibrated (µT)</map>
+        <map value="14">Magnetometer Z · calibrated (µT)</map>
+        <map value="15">Magnetometer X · uncal preferred (µT)</map>
+        <map value="16">Magnetometer Y · uncal preferred (µT)</map>
+        <map value="17">Magnetometer Z · uncal preferred (µT)</map>
+        <map value="18">Barometer (hPa)</map>
+        <map value="19">Light sensor (lx)</map>
+      </dropdown>
+      <value label="ELAPSED" size="2.3" precision="0" unit="s">
+        <input>elapsed</input>
+      </value>
+      <value label="SAMPLES: SELECTED CHANNEL" size="1.5" precision="0">
+        <input>sample_count</input>
+      </value>
+      <value label="SELECTED CHANNEL" size="1.0" precision="0">
+        <input>pick_channel</input>
+        <map min="-0.5" max="0.5">Gyroscope X · calibrated</map>
+        <map min="0.5" max="1.5">Gyroscope Y · calibrated</map>
+        <map min="1.5" max="2.5">Gyroscope Z · calibrated</map>
+        <map min="2.5" max="3.5">Gyroscope X · uncal preferred</map>
+        <map min="3.5" max="4.5">Gyroscope Y · uncal preferred</map>
+        <map min="4.5" max="5.5">Gyroscope Z · uncal preferred</map>
+        <map min="5.5" max="6.5">Accelerometer X · calibrated</map>
+        <map min="6.5" max="7.5">Accelerometer Y · calibrated</map>
+        <map min="7.5" max="8.5">Accelerometer Z · calibrated</map>
+        <map min="8.5" max="9.5">Accelerometer X · uncal preferred</map>
+        <map min="9.5" max="10.5">Accelerometer Y · uncal preferred</map>
+        <map min="10.5" max="11.5">Accelerometer Z · uncal preferred</map>
+        <map min="11.5" max="12.5">Magnetometer X · calibrated</map>
+        <map min="12.5" max="13.5">Magnetometer Y · calibrated</map>
+        <map min="13.5" max="14.5">Magnetometer Z · calibrated</map>
+        <map min="14.5" max="15.5">Magnetometer X · uncal preferred</map>
+        <map min="15.5" max="16.5">Magnetometer Y · uncal preferred</map>
+        <map min="16.5" max="17.5">Magnetometer Z · uncal preferred</map>
+        <map min="17.5" max="18.5">Barometer</map>
+        <map min="18.5" max="19.5">Light sensor</map>
+      </value>
+      <info label="The timer is set for a 300 s run. Keep the screen awake if required by your device." size="0.95" align="center"/>
+    </view>
+    <view label="ALLAN">
+      <info label="ALLAN DEVIATION" size="1.45" align="center" bold="true"/>
+      <dropdown label="CHANNEL TO INSPECT" default="4">
+        <output>pick_channel</output>
+        <map value="0">Gyroscope X · calibrated (°/s)</map>
+        <map value="1">Gyroscope Y · calibrated (°/s)</map>
+        <map value="2">Gyroscope Z · calibrated (°/s)</map>
+        <map value="3">Gyroscope X · uncal preferred (°/s)</map>
+        <map value="4">Gyroscope Y · uncal preferred (°/s)</map>
+        <map value="5">Gyroscope Z · uncal preferred (°/s)</map>
+        <map value="6">Accelerometer X · calibrated (m/s²)</map>
+        <map value="7">Accelerometer Y · calibrated (m/s²)</map>
+        <map value="8">Accelerometer Z · calibrated (m/s²)</map>
+        <map value="9">Accelerometer X · uncal preferred (m/s²)</map>
+        <map value="10">Accelerometer Y · uncal preferred (m/s²)</map>
+        <map value="11">Accelerometer Z · uncal preferred (m/s²)</map>
+        <map value="12">Magnetometer X · calibrated (µT)</map>
+        <map value="13">Magnetometer Y · calibrated (µT)</map>
+        <map value="14">Magnetometer Z · calibrated (µT)</map>
+        <map value="15">Magnetometer X · uncal preferred (µT)</map>
+        <map value="16">Magnetometer Y · uncal preferred (µT)</map>
+        <map value="17">Magnetometer Z · uncal preferred (µT)</map>
+        <map value="18">Barometer (hPa)</map>
+        <map value="19">Light sensor (lx)</map>
+      </dropdown>
+      <info label="Adjacent non-overlapping block averages; points appear as enough data accumulate." size="1.0" align="center"/>
+      <graph label="Allan deviation vs averaging time" labelX="Averaging time" unitX="s" labelY="Allan deviation" unitY="sensor units" aspectRatio="1.18" logX="true" logY="true" lineWidth="1.8">
+        <input axis="x">allan_tau</input>
+        <input axis="y">allan_sigma</input>
+      </graph>
+      <value label="ALLAN DEVIATION NEAR 15 s" size="1.65" precision="6">
+        <input>sigma_15</input>
+      </value>
+      <value label="EFFECTIVE AVERAGING TIME" size="1.2" precision="2" unit="s">
+        <input>tau_15</input>
+      </value>
+      <info label="Units: gyro °/s; accel m/s²; magnetometer µT; pressure hPa; light lx." size="0.95"/>
+      <info label="Very short recordings and missing sensors give no reliable Allan values. Avoid pausing or moving the phone." size="0.95"/>
+    </view>
+    <view label="RAW DATA">
+      <info label="SELECTED RAW CHANNEL" size="1.4" align="center" bold="true"/>
+      <dropdown label="CHANNEL TO INSPECT" default="4">
+        <output>pick_channel</output>
+        <map value="0">Gyroscope X · calibrated (°/s)</map>
+        <map value="1">Gyroscope Y · calibrated (°/s)</map>
+        <map value="2">Gyroscope Z · calibrated (°/s)</map>
+        <map value="3">Gyroscope X · uncal preferred (°/s)</map>
+        <map value="4">Gyroscope Y · uncal preferred (°/s)</map>
+        <map value="5">Gyroscope Z · uncal preferred (°/s)</map>
+        <map value="6">Accelerometer X · calibrated (m/s²)</map>
+        <map value="7">Accelerometer Y · calibrated (m/s²)</map>
+        <map value="8">Accelerometer Z · calibrated (m/s²)</map>
+        <map value="9">Accelerometer X · uncal preferred (m/s²)</map>
+        <map value="10">Accelerometer Y · uncal preferred (m/s²)</map>
+        <map value="11">Accelerometer Z · uncal preferred (m/s²)</map>
+        <map value="12">Magnetometer X · calibrated (µT)</map>
+        <map value="13">Magnetometer Y · calibrated (µT)</map>
+        <map value="14">Magnetometer Z · calibrated (µT)</map>
+        <map value="15">Magnetometer X · uncal preferred (µT)</map>
+        <map value="16">Magnetometer Y · uncal preferred (µT)</map>
+        <map value="17">Magnetometer Z · uncal preferred (µT)</map>
+        <map value="18">Barometer (hPa)</map>
+        <map value="19">Light sensor (lx)</map>
+      </dropdown>
+      <graph label="Signal versus time" labelX="Time" unitX="s" labelY="Sensor reading" aspectRatio="1.3" lineWidth="1.0" partialUpdate="false" timeOnX="true">
+        <input axis="x">selected_t</input>
+        <input axis="y">selected_y</input>
+      </graph>
+      <value label="MEAN" size="1.5" precision="6">
+        <input>selected_mean</input>
+      </value>
+      <value label="STANDARD DEVIATION" size="1.5" precision="6">
+        <input>selected_sd</input>
+      </value>
+      <value label="NUMBER OF SAMPLES" size="1.15" precision="0">
+        <input>sample_count</input>
+      </value>
+      <info label="Raw export preserves every sensor and its own timestamps (gyroscope exports in rad/s)." size="0.95"/>
+    </view>
+  </views>
+  <analysis sleep="3.0" timedRun="true" timedRunStartDelay="0" timedRunStopDelay="300">
+    <timer>
+      <output as="out">elapsed</output>
+    </timer>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">0</input>
+      <input as="true" keep="true">gy_c_x</input>
+      <input as="false" type="empty"/>
+      <output as="result">sel_y_0</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">1</input>
+      <input as="true" keep="true">gy_c_y</input>
+      <input as="false" keep="true">sel_y_0</input>
+      <output as="result">sel_y_1</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">2</input>
+      <input as="true" keep="true">gy_c_z</input>
+      <input as="false" keep="true">sel_y_1</input>
+      <output as="result">sel_y_2</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">3</input>
+      <input as="true" keep="true">gy_u_x</input>
+      <input as="false" keep="true">sel_y_2</input>
+      <output as="result">sel_y_3</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">4</input>
+      <input as="true" keep="true">gy_u_y</input>
+      <input as="false" keep="true">sel_y_3</input>
+      <output as="result">sel_y_4</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">5</input>
+      <input as="true" keep="true">gy_u_z</input>
+      <input as="false" keep="true">sel_y_4</input>
+      <output as="result">sel_y_5</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">6</input>
+      <input as="true" keep="true">ac_c_x</input>
+      <input as="false" keep="true">sel_y_5</input>
+      <output as="result">sel_y_6</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">7</input>
+      <input as="true" keep="true">ac_c_y</input>
+      <input as="false" keep="true">sel_y_6</input>
+      <output as="result">sel_y_7</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">8</input>
+      <input as="true" keep="true">ac_c_z</input>
+      <input as="false" keep="true">sel_y_7</input>
+      <output as="result">sel_y_8</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">9</input>
+      <input as="true" keep="true">ac_u_x</input>
+      <input as="false" keep="true">sel_y_8</input>
+      <output as="result">sel_y_9</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">10</input>
+      <input as="true" keep="true">ac_u_y</input>
+      <input as="false" keep="true">sel_y_9</input>
+      <output as="result">sel_y_10</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">11</input>
+      <input as="true" keep="true">ac_u_z</input>
+      <input as="false" keep="true">sel_y_10</input>
+      <output as="result">sel_y_11</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">12</input>
+      <input as="true" keep="true">mg_c_x</input>
+      <input as="false" keep="true">sel_y_11</input>
+      <output as="result">sel_y_12</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">13</input>
+      <input as="true" keep="true">mg_c_y</input>
+      <input as="false" keep="true">sel_y_12</input>
+      <output as="result">sel_y_13</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">14</input>
+      <input as="true" keep="true">mg_c_z</input>
+      <input as="false" keep="true">sel_y_13</input>
+      <output as="result">sel_y_14</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">15</input>
+      <input as="true" keep="true">mg_u_x</input>
+      <input as="false" keep="true">sel_y_14</input>
+      <output as="result">sel_y_15</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">16</input>
+      <input as="true" keep="true">mg_u_y</input>
+      <input as="false" keep="true">sel_y_15</input>
+      <output as="result">sel_y_16</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">17</input>
+      <input as="true" keep="true">mg_u_z</input>
+      <input as="false" keep="true">sel_y_16</input>
+      <output as="result">sel_y_17</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">18</input>
+      <input as="true" keep="true">pr_x</input>
+      <input as="false" keep="true">sel_y_17</input>
+      <output as="result">sel_y_18</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">19</input>
+      <input as="true" keep="true">lx_x</input>
+      <input as="false" keep="true">sel_y_18</input>
+      <output as="result">sel_y_19</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">0</input>
+      <input as="true" keep="true">gy_c_t</input>
+      <input as="false" type="empty"/>
+      <output as="result">sel_t_0</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">1</input>
+      <input as="true" keep="true">gy_c_t</input>
+      <input as="false" keep="true">sel_t_0</input>
+      <output as="result">sel_t_1</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">2</input>
+      <input as="true" keep="true">gy_c_t</input>
+      <input as="false" keep="true">sel_t_1</input>
+      <output as="result">sel_t_2</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">3</input>
+      <input as="true" keep="true">gy_u_t</input>
+      <input as="false" keep="true">sel_t_2</input>
+      <output as="result">sel_t_3</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">4</input>
+      <input as="true" keep="true">gy_u_t</input>
+      <input as="false" keep="true">sel_t_3</input>
+      <output as="result">sel_t_4</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">5</input>
+      <input as="true" keep="true">gy_u_t</input>
+      <input as="false" keep="true">sel_t_4</input>
+      <output as="result">sel_t_5</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">6</input>
+      <input as="true" keep="true">ac_c_t</input>
+      <input as="false" keep="true">sel_t_5</input>
+      <output as="result">sel_t_6</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">7</input>
+      <input as="true" keep="true">ac_c_t</input>
+      <input as="false" keep="true">sel_t_6</input>
+      <output as="result">sel_t_7</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">8</input>
+      <input as="true" keep="true">ac_c_t</input>
+      <input as="false" keep="true">sel_t_7</input>
+      <output as="result">sel_t_8</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">9</input>
+      <input as="true" keep="true">ac_u_t</input>
+      <input as="false" keep="true">sel_t_8</input>
+      <output as="result">sel_t_9</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">10</input>
+      <input as="true" keep="true">ac_u_t</input>
+      <input as="false" keep="true">sel_t_9</input>
+      <output as="result">sel_t_10</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">11</input>
+      <input as="true" keep="true">ac_u_t</input>
+      <input as="false" keep="true">sel_t_10</input>
+      <output as="result">sel_t_11</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">12</input>
+      <input as="true" keep="true">mg_c_t</input>
+      <input as="false" keep="true">sel_t_11</input>
+      <output as="result">sel_t_12</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">13</input>
+      <input as="true" keep="true">mg_c_t</input>
+      <input as="false" keep="true">sel_t_12</input>
+      <output as="result">sel_t_13</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">14</input>
+      <input as="true" keep="true">mg_c_t</input>
+      <input as="false" keep="true">sel_t_13</input>
+      <output as="result">sel_t_14</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">15</input>
+      <input as="true" keep="true">mg_u_t</input>
+      <input as="false" keep="true">sel_t_14</input>
+      <output as="result">sel_t_15</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">16</input>
+      <input as="true" keep="true">mg_u_t</input>
+      <input as="false" keep="true">sel_t_15</input>
+      <output as="result">sel_t_16</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">17</input>
+      <input as="true" keep="true">mg_u_t</input>
+      <input as="false" keep="true">sel_t_16</input>
+      <output as="result">sel_t_17</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">18</input>
+      <input as="true" keep="true">pr_t</input>
+      <input as="false" keep="true">sel_t_17</input>
+      <output as="result">sel_t_18</output>
+    </if>
+    <if equal="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">19</input>
+      <input as="true" keep="true">lx_t</input>
+      <input as="false" keep="true">sel_t_18</input>
+      <output as="result">sel_t_19</output>
+    </if>
+    <formula formula="[1_]*57.29577951308232">
+      <input keep="true">sel_y_19</input>
+      <output>selected_y_deg</output>
+    </formula>
+    <if less="true">
+      <input as="a" keep="true">pick_channel</input>
+      <input as="b" type="value">6</input>
+      <input as="true" keep="true">selected_y_deg</input>
+      <input as="false" keep="true">sel_y_19</input>
+      <output as="result">selected_y</output>
+    </if>
+    <append>
+      <input keep="true">sel_t_19</input>
+      <output>selected_t</output>
+    </append>
+    <count>
+      <input as="buffer" keep="true">selected_t</input>
+      <output as="count">sample_count</output>
+    </count>
+    <first>
+      <input as="value" keep="true">selected_t</input>
+      <output as="first">time_first</output>
+    </first>
+    <formula formula="[1]">
+      <input keep="true">selected_t</input>
+      <output>time_last</output>
+    </formula>
+    <formula formula="max(0.001,([1]-[2])/max(1,[3]-1))">
+      <input keep="true">time_last</input>
+      <input keep="true">time_first</input>
+      <input keep="true">sample_count</input>
+      <output>mean_dt</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">selected_y</input>
+      <output as="average">selected_mean</output>
+      <output as="stddev">selected_sd</output>
+    </average>
+    <formula formula="max(1,round(1/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a1_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a1_m</input>
+      <output>a1_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a1_m</input>
+      <input keep="true">a1_nfull</input>
+      <output>a1_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a1_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a1_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a1_tr</output>
+      <output as="out">a1_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a1_m</input>
+      <input as="x" keep="true">a1_tr</input>
+      <input as="y" keep="true">a1_yr</input>
+      <output as="x">a1_bt</output>
+      <output as="y">a1_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a1_nfull</input>
+      <output>a1_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a1_nm1</input>
+      <input as="in" keep="true">a1_by</input>
+      <output as="out">a1_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a1_nfull</input>
+      <input as="in" keep="true">a1_by</input>
+      <output as="out">a1_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a1_b2</input>
+      <input keep="true">a1_b1</input>
+      <output>a1_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a1_dsq</input>
+      <output as="average">a1_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a1_msd</input>
+      <output>sigma_1</output>
+    </formula>
+    <formula formula="max(1,round(2/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a2_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a2_m</input>
+      <output>a2_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a2_m</input>
+      <input keep="true">a2_nfull</input>
+      <output>a2_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a2_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_2</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a2_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a2_tr</output>
+      <output as="out">a2_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a2_m</input>
+      <input as="x" keep="true">a2_tr</input>
+      <input as="y" keep="true">a2_yr</input>
+      <output as="x">a2_bt</output>
+      <output as="y">a2_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a2_nfull</input>
+      <output>a2_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a2_nm1</input>
+      <input as="in" keep="true">a2_by</input>
+      <output as="out">a2_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a2_nfull</input>
+      <input as="in" keep="true">a2_by</input>
+      <output as="out">a2_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a2_b2</input>
+      <input keep="true">a2_b1</input>
+      <output>a2_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a2_dsq</input>
+      <output as="average">a2_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a2_msd</input>
+      <output>sigma_2</output>
+    </formula>
+    <formula formula="max(1,round(5/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a5_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a5_m</input>
+      <output>a5_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a5_m</input>
+      <input keep="true">a5_nfull</input>
+      <output>a5_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a5_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_5</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a5_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a5_tr</output>
+      <output as="out">a5_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a5_m</input>
+      <input as="x" keep="true">a5_tr</input>
+      <input as="y" keep="true">a5_yr</input>
+      <output as="x">a5_bt</output>
+      <output as="y">a5_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a5_nfull</input>
+      <output>a5_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a5_nm1</input>
+      <input as="in" keep="true">a5_by</input>
+      <output as="out">a5_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a5_nfull</input>
+      <input as="in" keep="true">a5_by</input>
+      <output as="out">a5_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a5_b2</input>
+      <input keep="true">a5_b1</input>
+      <output>a5_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a5_dsq</input>
+      <output as="average">a5_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a5_msd</input>
+      <output>sigma_5</output>
+    </formula>
+    <formula formula="max(1,round(10/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a10_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a10_m</input>
+      <output>a10_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a10_m</input>
+      <input keep="true">a10_nfull</input>
+      <output>a10_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a10_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_10</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a10_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a10_tr</output>
+      <output as="out">a10_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a10_m</input>
+      <input as="x" keep="true">a10_tr</input>
+      <input as="y" keep="true">a10_yr</input>
+      <output as="x">a10_bt</output>
+      <output as="y">a10_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a10_nfull</input>
+      <output>a10_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a10_nm1</input>
+      <input as="in" keep="true">a10_by</input>
+      <output as="out">a10_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a10_nfull</input>
+      <input as="in" keep="true">a10_by</input>
+      <output as="out">a10_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a10_b2</input>
+      <input keep="true">a10_b1</input>
+      <output>a10_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a10_dsq</input>
+      <output as="average">a10_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a10_msd</input>
+      <output>sigma_10</output>
+    </formula>
+    <formula formula="max(1,round(15/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a15_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a15_m</input>
+      <output>a15_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a15_m</input>
+      <input keep="true">a15_nfull</input>
+      <output>a15_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a15_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_15</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a15_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a15_tr</output>
+      <output as="out">a15_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a15_m</input>
+      <input as="x" keep="true">a15_tr</input>
+      <input as="y" keep="true">a15_yr</input>
+      <output as="x">a15_bt</output>
+      <output as="y">a15_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a15_nfull</input>
+      <output>a15_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a15_nm1</input>
+      <input as="in" keep="true">a15_by</input>
+      <output as="out">a15_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a15_nfull</input>
+      <input as="in" keep="true">a15_by</input>
+      <output as="out">a15_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a15_b2</input>
+      <input keep="true">a15_b1</input>
+      <output>a15_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a15_dsq</input>
+      <output as="average">a15_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a15_msd</input>
+      <output>sigma_15</output>
+    </formula>
+    <formula formula="max(1,round(20/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a20_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a20_m</input>
+      <output>a20_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a20_m</input>
+      <input keep="true">a20_nfull</input>
+      <output>a20_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a20_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_20</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a20_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a20_tr</output>
+      <output as="out">a20_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a20_m</input>
+      <input as="x" keep="true">a20_tr</input>
+      <input as="y" keep="true">a20_yr</input>
+      <output as="x">a20_bt</output>
+      <output as="y">a20_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a20_nfull</input>
+      <output>a20_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a20_nm1</input>
+      <input as="in" keep="true">a20_by</input>
+      <output as="out">a20_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a20_nfull</input>
+      <input as="in" keep="true">a20_by</input>
+      <output as="out">a20_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a20_b2</input>
+      <input keep="true">a20_b1</input>
+      <output>a20_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a20_dsq</input>
+      <output as="average">a20_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a20_msd</input>
+      <output>sigma_20</output>
+    </formula>
+    <formula formula="max(1,round(30/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a30_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a30_m</input>
+      <output>a30_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a30_m</input>
+      <input keep="true">a30_nfull</input>
+      <output>a30_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a30_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_30</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a30_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a30_tr</output>
+      <output as="out">a30_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a30_m</input>
+      <input as="x" keep="true">a30_tr</input>
+      <input as="y" keep="true">a30_yr</input>
+      <output as="x">a30_bt</output>
+      <output as="y">a30_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a30_nfull</input>
+      <output>a30_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a30_nm1</input>
+      <input as="in" keep="true">a30_by</input>
+      <output as="out">a30_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a30_nfull</input>
+      <input as="in" keep="true">a30_by</input>
+      <output as="out">a30_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a30_b2</input>
+      <input keep="true">a30_b1</input>
+      <output>a30_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a30_dsq</input>
+      <output as="average">a30_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a30_msd</input>
+      <output>sigma_30</output>
+    </formula>
+    <formula formula="max(1,round(45/[1]))">
+      <input keep="true">mean_dt</input>
+      <output>a45_m</output>
+    </formula>
+    <formula formula="floor([1]/[2])">
+      <input keep="true">sample_count</input>
+      <input keep="true">a45_m</input>
+      <output>a45_nfull</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a45_m</input>
+      <input keep="true">a45_nfull</input>
+      <output>a45_nkeep</output>
+    </formula>
+    <formula formula="[1]*[2]">
+      <input keep="true">a45_m</input>
+      <input keep="true">mean_dt</input>
+      <output>tau_45</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a45_nkeep</input>
+      <input as="in" keep="true">selected_t</input>
+      <input as="in" keep="true">selected_y</input>
+      <output as="out">a45_tr</output>
+      <output as="out">a45_yr</output>
+    </subrange>
+    <reduce averageX="true" averageY="true">
+      <input as="factor" keep="true">a45_m</input>
+      <input as="x" keep="true">a45_tr</input>
+      <input as="y" keep="true">a45_yr</input>
+      <output as="x">a45_bt</output>
+      <output as="y">a45_by</output>
+    </reduce>
+    <formula formula="max(0,[1]-1)">
+      <input keep="true">a45_nfull</input>
+      <output>a45_nm1</output>
+    </formula>
+    <subrange>
+      <input as="to" keep="true">a45_nm1</input>
+      <input as="in" keep="true">a45_by</input>
+      <output as="out">a45_b1</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="to" keep="true">a45_nfull</input>
+      <input as="in" keep="true">a45_by</input>
+      <output as="out">a45_b2</output>
+    </subrange>
+    <formula formula="([1_]-[2_])^2">
+      <input keep="true">a45_b2</input>
+      <input keep="true">a45_b1</input>
+      <output>a45_dsq</output>
+    </formula>
+    <average>
+      <input as="buffer" keep="true">a45_dsq</input>
+      <output as="average">a45_msd</output>
+    </average>
+    <formula formula="sqrt([1]/2)">
+      <input keep="true">a45_msd</input>
+      <output>sigma_45</output>
+    </formula>
+    <append>
+      <input keep="true">tau_1</input>
+      <input keep="true">tau_2</input>
+      <input keep="true">tau_5</input>
+      <input keep="true">tau_10</input>
+      <input keep="true">tau_15</input>
+      <input keep="true">tau_20</input>
+      <input keep="true">tau_30</input>
+      <input keep="true">tau_45</input>
+      <output>allan_tau</output>
+    </append>
+    <append>
+      <input keep="true">sigma_1</input>
+      <input keep="true">sigma_2</input>
+      <input keep="true">sigma_5</input>
+      <input keep="true">sigma_10</input>
+      <input keep="true">sigma_15</input>
+      <input keep="true">sigma_20</input>
+      <input keep="true">sigma_30</input>
+      <input keep="true">sigma_45</input>
+      <output>allan_sigma</output>
+    </append>
+  </analysis>
+  <export>
+    <set name="Selected channel and Allan deviation">
+      <data name="Selected time (s)">selected_t</data>
+      <data name="Selected signal (native units; gyro deg/s)">selected_y</data>
+      <data name="Averaging time tau (s)">allan_tau</data>
+      <data name="Allan deviation (native units)">allan_sigma</data>
+      <data name="Channel index">pick_channel</data>
+      <data name="Sampling interval estimate (s)">mean_dt</data>
+    </set>
+    <set name="Gyroscope - calibrated">
+      <data name="Time (s)">gy_c_t</data>
+      <data name="X (rad/s)">gy_c_x</data>
+      <data name="Y (rad/s)">gy_c_y</data>
+      <data name="Z (rad/s)">gy_c_z</data>
+    </set>
+    <set name="Gyroscope - uncal preferred">
+      <data name="Time (s)">gy_u_t</data>
+      <data name="X (rad/s)">gy_u_x</data>
+      <data name="Y (rad/s)">gy_u_y</data>
+      <data name="Z (rad/s)">gy_u_z</data>
+    </set>
+    <set name="Accelerometer - calibrated">
+      <data name="Time (s)">ac_c_t</data>
+      <data name="X (m/s2)">ac_c_x</data>
+      <data name="Y (m/s2)">ac_c_y</data>
+      <data name="Z (m/s2)">ac_c_z</data>
+    </set>
+    <set name="Accelerometer - uncal preferred">
+      <data name="Time (s)">ac_u_t</data>
+      <data name="X (m/s2)">ac_u_x</data>
+      <data name="Y (m/s2)">ac_u_y</data>
+      <data name="Z (m/s2)">ac_u_z</data>
+    </set>
+    <set name="Magnetometer - calibrated">
+      <data name="Time (s)">mg_c_t</data>
+      <data name="X (uT)">mg_c_x</data>
+      <data name="Y (uT)">mg_c_y</data>
+      <data name="Z (uT)">mg_c_z</data>
+    </set>
+    <set name="Magnetometer - uncal preferred">
+      <data name="Time (s)">mg_u_t</data>
+      <data name="X (uT)">mg_u_x</data>
+      <data name="Y (uT)">mg_u_y</data>
+      <data name="Z (uT)">mg_u_z</data>
+    </set>
+    <set name="Pressure">
+      <data name="Time (s)">pr_t</data>
+      <data name="X (hPa)">pr_x</data>
+    </set>
+    <set name="Light">
+      <data name="Time (s)">lx_t</data>
+      <data name="X (lx)">lx_x</data>
+    </set>
+  </export>
+</phyphox>

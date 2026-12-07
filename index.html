@@ -1535,6 +1535,25 @@
     }
 
 
+
+    /* CURRENT EXPERIMENT DOWNLOADS */
+    .experiment-grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .experiment-primary { border-top: 5px solid #1565c0; }
+    .experiment-secondary { border-top: 5px solid #6b7280; }
+    .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .download-actions .button { margin-top: 8px; }
+    .qr-panel { margin-top: 20px; padding: 14px; border: 1px solid #dbe4ee;
+      border-radius: 12px; background: #f8fafc; display: flex; align-items: center; gap: 16px; }
+    .qr-panel img { width: 168px; height: auto; flex: 0 0 auto; border: 1px solid #e5e7eb; background: white; }
+    .qr-panel p { margin: 8px 0 0; }
+    .experiment-grid .qr-panel { flex-direction: column; align-items: flex-start; }
+    .qr-panel-small img { width: 125px; }
+    .quick-start { padding-top: 20px; padding-bottom: 20px; }
+    .quick-start ol { padding-left: 1.45rem; }
+    .quick-start li { margin: 8px 0; }
+    @media (max-width: 700px) { .qr-panel { flex-direction: column; align-items: flex-start; }
+      .qr-panel img { width: 145px; } .experiment-grid { grid-template-columns: 1fr; } }
+
   </style>
 
 </head>
@@ -1774,175 +1793,77 @@
          EXPERIMENTS
          ================================================== -->
 
-    <div class="grid">
+    <div class="grid experiment-grid">
 
-
-
-      <!-- ANDROID -->
-
-      <section class="card">
-
-        <div class="badge">
-          ANDROID
+      <section class="card experiment-primary" id="earth-rotation-download">
+        <div class="badge">ANDROID &amp; IPHONE · phyphox 1.3.0+</div>
+        <h2>Earth Rotation — guided experiment</h2>
+        <p>One experiment file for Android and iPhone. The on-screen compass,
+          clear 180° turning instructions, stage countdown and progress bar guide
+          you through four 15 s measurements in the A1–B1–B2–A2 sequence.</p>
+        <p>The gyroscope input requests an <strong>uncalibrated stream where available</strong>.
+          A magnetometer is helpful for alignment, but is <strong>optional</strong>:
+          you can use an external compass if your phone lacks one.</p>
+        <div class="download-actions">
+          <a class="button" href="phyphox://garycahill1978.github.io/earth-rotation-phyphox/Earth_Rotation_Universal.phyphox">Open in phyphox</a>
+          <a class="button secondary" href="Earth_Rotation_Universal.phyphox" download>Download experiment file</a>
         </div>
-
-
-        <h2>
-          Earth Rotation Challenge
-        </h2>
-
-
-        <p>
-          A guided Earth-rotation measurement using
-          phyphox<sup class="citation"><a href="#ref-1">[1]</a></sup>
-          and the Android gyroscope.
-        </p>
-
-
-        <p>
-          Place the phone flat with the selected
-          gyroscope axis pointing north and follow
-          the on-screen reversal sequence.
-        </p>
-
-
-        <p>
-          The main Earth-rotation result is
-          available after approximately 90 seconds.
-        </p>
-
-
-        <a
-          class="button"
-          href="Earth_Rotation_Challenge_Android.phyphox">
-
-          Open Android Experiment
-
-        </a>
-
-
-        <p class="note">
-          Uses the Android uncalibrated
-          gyroscope stream<sup class="citation"><a href="#ref-3">[3]</a></sup>.
-        </p>
-
-      </section>
-      <!-- IPHONE -->
-
-      <section class="card">
-
-        <div class="badge">
-          IPHONE BETA
+        <div class="qr-panel">
+          <img src="Earth_Rotation_Direct_QR.png" alt="QR code to load the Earth Rotation experiment directly into phyphox" width="168" height="168" loading="lazy">
+          <div>
+            <strong>Scan to load the experiment</strong>
+            <p>Open phyphox, select <strong>Add experiment → Scan QR code</strong>,
+              and scan this code. An internet connection is required.</p>
+            <p class="note">This QR code points directly to the hosted experiment file,
+              not to the website homepage.</p>
+          </div>
         </div>
-
-        <h2>
-          Earth Rotation Challenge
-        </h2>
-
-        <p>
-          The iPhone version of the guided ABBA reversal experiment requires
-          the <strong>public beta version of phyphox for iOS</strong>.
-          At the time of this work, the uncalibrated gyroscope stream used
-          here is available through the beta, installed with
-          <strong>Apple TestFlight</strong><sup class="citation"><a href="#ref-5">[5]</a></sup>.
-        </p>
-
-        <p>
-          The beta experiment records the calibrated and uncalibrated
-          gyroscope streams simultaneously. The Earth-rotation result reported
-          here uses the <strong>uncalibrated</strong> stream; the calibrated
-          stream is retained for comparison.
-        </p>
-
-        <a
-          class="button secondary"
-          href="https://phyphox.org/download/"
-          target="_blank"
-          rel="noopener">
-
-          Install phyphox iOS Beta (TestFlight)
-
-        </a>
-
-        <a
-          class="button"
-          href="Earth_Rotation_Challenge_iPhone.phyphox">
-
-          Open iPhone Earth Rotation Challenge
-
-        </a>
-
-        <p class="note">
-          Install the phyphox iOS public beta first, then open the experiment.
-          The <strong>uncalibrated iOS stream</strong> retained the
-          Earth-rotation reversal in the iPhone 13 tests, while the
-          simultaneously recorded calibrated stream gave a much smaller
-          mean reversal.
-        </p>
-
       </section>
 
-
-
-      <!-- MURATA -->
-
-      <section class="card">
-
-        <div class="badge reference">
-          REFERENCE SENSOR
+      <section class="card experiment-secondary" id="sensor-stability-download">
+        <div class="badge">OPTIONAL · EXPERIMENTAL</div>
+        <h2>Sensor Stability Laboratory</h2>
+        <p>Leave the phone stationary and investigate how the stability of
+          measured values changes with averaging time. The experiment records
+          available gyroscope, accelerometer, magnetometer, pressure and light
+          streams, and offers calibrated/uncalibrated comparisons where supported.</p>
+        <p>Useful as a <strong>five-minute preparatory or extension activity</strong>.
+          Not required for the Earth-rotation measurement.</p>
+        <a class="button" href="Sensor_Stability_Laboratory.phyphox" download>Download Sensor Stability Laboratory</a>
+        <div class="qr-panel qr-panel-small">
+          <img src="Sensor_Stability_Lab_Direct_QR.png" alt="QR code to load the Sensor Stability Laboratory into phyphox" width="125" height="125" loading="lazy">
+          <div><strong>Scan from phyphox</strong>
+            <p class="note">Initial test version. Some sensors are unavailable on certain phones;
+              the Allan calculations and selectable streams require broader cross-device testing.</p>
+          </div>
         </div>
-
-
-        <h2>
-          Murata SCH16T + ESP32
-        </h2>
-
-
-        <p>
-          A high-performance MEMS gyroscope<sup class="citation"><a href="#ref-4">[4]</a></sup>
-          used as a reference demonstration
-          of the same Earth-rotation measurement.
-        </p>
-
-
-        <p>
-          The ESP32 sends the Murata gyroscope
-          data directly to phyphox over Bluetooth.
-        </p>
-
-
-        <img
-          class="murata-photo"
-          src="murata_Photo.png"
-          loading="lazy"
-          alt="Murata SCH16T-K01 reference setup with ESP32, compass, lazy Susan and phone running phyphox">
-
-        <p class="murata-photo-caption">
-          The complete reference setup: Murata SCH16T-K01, ESP32, compass,
-          LEGO mounting on a small lazy Susan, and a phone running phyphox.
-        </p>
-
-
-        <a
-          class="button secondary"
-          href="murata.html">
-
-          View Murata Setup
-
-        </a>
-
-
-        <p class="note">
-          Full wiring, Arduino code, tested libraries,
-          cost and results.
-        </p>
-
       </section>
 
-
+      <section class="card experiment-reference">
+        <div class="badge reference">REFERENCE SENSOR</div>
+        <h2>Murata SCH16T + ESP32</h2>
+        <p>A high-performance MEMS gyroscope<sup class="citation"><a href="#ref-4">[4]</a></sup>
+          used to validate the reversal method independently of smartphone sensor limitations.</p>
+        <p>The ESP32 transmits the Murata gyroscope data to phyphox over Bluetooth Low Energy.</p>
+        <img class="murata-photo" src="murata_Photo.png" loading="lazy"
+             alt="Murata SCH16T-K01 reference setup with ESP32, compass, turntable and phone running phyphox">
+        <p class="murata-photo-caption">Murata SCH16T-K01, ESP32, compass, LEGO mounting,
+          small turntable and phone running phyphox.</p>
+        <a class="button secondary" href="murata.html">View Murata setup</a>
+        <p class="note">Wiring, Arduino code, tested libraries, cost and results.</p>
+      </section>
     </div>
 
-
+    <section class="method quick-start" id="quick-start">
+      <h2>Quick start</h2>
+      <ol>
+        <li><strong>Install phyphox 1.3.0 or later</strong> on Android or iOS, then scan the experiment QR code from within phyphox.</li>
+        <li><strong>Place the phone flat</strong> with its positive Y-axis pointing towards geographic north. The graphical indicator shows magnetic north; allow for local magnetic declination when accurate alignment is needed.</li>
+        <li><strong>Start and follow the prompts.</strong> Keep the screen facing upwards and rotate the phone through 180° when instructed. The experiment calculates the ABBA reversal automatically.</li>
+        <li><strong>Check the result and controls.</strong> Compare with the prediction \(2\Omega_E\cos\lambda\) and repeat the measurement to assess variability.</li>
+      </ol>
+      <p class="note">Phones without a suitable uncalibrated gyroscope stream may not recover a reliable Earth-rotation signal. A failed result can still be used to explore noise, drift and sensor processing.</p>
+    </section>
 
     <!-- ==================================================
          ABBA METHOD
@@ -2101,9 +2022,9 @@
           <strong>mean ± sample standard deviation</strong>. The dashed line
           marks the expected north–south reversal,
           <strong>0.004982°/s</strong>, and the dotted line marks the expected
-          x-axis control of zero. The iPhone 13 data use the uncalibrated
-          stream provided by the phyphox iOS public beta, installed through
-          Apple TestFlight.
+          x-axis control of zero. The iPhone 13 measurements were collected using the
+          uncalibrated stream of a phyphox 1.3.0 beta build; the current guided
+          experiment is available for phyphox 1.3.0 or later.
         </p>
 
       </div>
@@ -2122,7 +2043,7 @@
         <strong>0.004035 ± 0.001091°/s</strong>
 
         <br>
-        iPhone 13 (phyphox iOS public beta / TestFlight, uncalibrated):
+        iPhone 13 (uncalibrated; recorded with a phyphox 1.3.0 beta):
         <strong>0.004639 ± 0.002387°/s</strong>
 
         <br>
@@ -2172,47 +2093,16 @@
 
 
       <div class="allan-quick-summary">
-
-        <strong>Run your own 20-minute stability test</strong>
-
-        <p>
-          Place the phone flat on a rigid, stationary surface and leave it
-          untouched for approximately 20 minutes. These phyphox experiments
-          let you examine Allan deviation over the averaging times relevant
-          to the Earth Rotation Challenge.
-        </p>
-
-        <a
-          class="button"
-          href="Android_Allan_20min_Uncalibrated.phyphox">
-          Download Android 20-min Allan test
-        </a>
-
-        <a
-          class="button secondary"
-          href="https://phyphox.org/download/"
-          target="_blank"
-          rel="noopener">
-          Install phyphox iOS Beta (TestFlight)
-        </a>
-
-        <a
-          class="button secondary"
-          href="iPhone_Allan_20min_Raw_Calibrated.phyphox">
-          Download iPhone beta 20-min Allan test
-        </a>
-
-        <p class="note">
-          Android uses the uncalibrated gyroscope stream. On iPhone, both
-          this Allan test and the Earth Rotation Challenge require the
-          <strong>phyphox iOS public beta installed through Apple TestFlight</strong>
-          <sup class="citation"><a href="#ref-5">[5]</a></sup>. The beta records
-          calibrated and uncalibrated gyroscope streams simultaneously.
-          Allan deviation is a stability screen; use the separate ABBA Earth
-          Rotation Challenge to test for the orientation-dependent
-          Earth-rotation signal.
-        </p>
-
+        <strong>Optional activity: Sensor Stability Laboratory</strong>
+        <p>Place the phone flat on a rigid, stationary surface and record for
+          approximately five minutes. Select a sensor and axis, then examine
+          Allan deviation for the averaging times relevant to the ABBA experiment.</p>
+        <a class="button" href="Sensor_Stability_Laboratory.phyphox" download>Download the Sensor Stability Laboratory</a>
+        <a class="button secondary" href="#sensor-stability-download">See experiment details &amp; QR code</a>
+        <p class="note">The stability laboratory is an optional, experimental resource.
+          Not every smartphone provides every sensor or uncalibrated stream.
+          Allan deviation screens sensor stability; it does not demonstrate
+          Earth's rotation without the separate reversal measurement.</p>
       </div>
 
       <!-- MEASURED ALLAN COMPARISON -->
@@ -2229,8 +2119,8 @@
           Pixel 6 Pro, iPhone 13, iPad Air (1st generation, 2013) and
           Murata SCH16T-K01. The Pixel 9a curve uses a longer
           <strong>90 min uncalibrated</strong> stationary record. The iPhone 13
-          <strong>calibrated and uncalibrated streams from the phyphox iOS
-          public beta (TestFlight)</strong> are shown separately, while the
+          <strong>calibrated and uncalibrated streams recorded with the phyphox 1.3.0 beta</strong>
+          are shown separately, while the
           older iPad uses the standard iOS gyroscope
           stream. Vertical markers indicate 5, 10, 15 and 20 s averaging
           times. The horizontal reference is the expected horizontal
@@ -2820,9 +2710,7 @@
           The sensor stream also matters.
         </strong>
 
-        In the iPhone 13 experiment, the <strong>phyphox iOS public beta,
-        installed through Apple TestFlight</strong>, provided simultaneous
-        calibrated and uncalibrated gyroscope streams. The uncalibrated
+        In the original iPhone 13 measurements, a <strong>phyphox 1.3.0 beta build</strong> provided simultaneous calibrated and uncalibrated gyroscope streams. The uncalibrated
         y-axis reversal was <strong>0.004639 ± 0.002387°/s</strong>, while
         the calibrated stream gave <strong>0.001263 ± 0.002097°/s</strong>.
         This illustrates why both the app version and the sensor stream must
@@ -2857,8 +2745,7 @@
             expected positive sign.
           </li>
           <li>
-            The iPhone 13 comparison used the
-            <strong>phyphox iOS public beta installed through Apple TestFlight</strong>.
+            The iPhone 13 comparison was collected using a <strong>phyphox 1.3.0 beta build</strong>.
             Its <strong>uncalibrated stream retained the Earth-rotation reversal</strong>,
             while the simultaneously recorded calibrated stream gave a much
             smaller mean reversal.
@@ -2938,11 +2825,10 @@
 
         <li id="ref-5">
           phyphox.
-          <em>Download — public beta instructions.</em>
-          The iOS public beta is installed through Apple TestFlight.
-          <a href="https://phyphox.org/download/"
+          <em>phyphox 1.3.0 release notes and file-format changes.</em>
+          <a href="https://phyphox.org/docs/reference/version-history/1.3.0/"
              target="_blank" rel="noopener">
-            phyphox beta / TestFlight instructions
+            phyphox 1.3.0 documentation
           </a>
         </li>
 
