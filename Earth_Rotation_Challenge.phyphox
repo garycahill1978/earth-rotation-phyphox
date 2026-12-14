@@ -135,8 +135,8 @@
   </stack>
   <vertical weight="3" spacing="0.6">
     <info label="Compass alignment" bold="true" size="1.05" align="center"/>
-    <value label="Heading" unit="°" precision="0" size="1.4"><input>magHeading</input></value>
-    <info label="Needle appears when aligning or turning." size="0.9" align="center"/>
+    <value label="Heading" unit="°" precision="0" size="1.4" visibility="vis_preflight"><input>magHeading</input></value>
+    <info label="Align north once; use marked A/B positions for each 180° turn." size="0.9" align="center"/>
   </vertical>
 </horizontal><info label="No compass reading? Align north using a separate compass." size="0.85" align="center" visibility="vis_preflight"/><info label="↑" size="3.6" align="center" bold="true" visibility="vis_arrow_up"/>
       <info label="↓" size="3.6" align="center" bold="true" visibility="vis_arrow_down"/>
@@ -169,10 +169,10 @@
         <map min="84.5" max="89.5">SETTLING</map>
       </value>
       <horizontal spacing="0"><info label=" " weight="2.000000" size="0.8" align="center" bold="true"/><info label="A1" weight="17.142857" size="0.8" align="center" bold="true"/><info label="TURN" weight="8.000000" size="0.8" align="center" bold="true"/><info label="B1" weight="22.857143" size="0.8" align="center" bold="true"/><info label="B2" weight="17.142857" size="0.8" align="center" bold="true"/><info label="TURN" weight="8.000000" size="0.8" align="center" bold="true"/><info label="A2" weight="22.857143" size="0.8" align="center" bold="true"/><info label=" " weight="2.000000" size="0.8" align="center" bold="true"/></horizontal><stack>
-  <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0.02" color="E2E8F0"/>
+  <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0" color="E2E8F0"/>
   <transform originX="0.02" originY="0.5" visibility="vis_progress_active_v13">
     <input as="scaleX" min="0" max="1" mapMin="0" mapMax="1" clamp="true">abba_progress_v13</input>
-    <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0.02" color="2563EB"/>
+    <geometry shape="rectangle" aspectRatio="11" left="0.02" right="0.98" top="0.25" bottom="0.75" cornerRadius="0" color="2563EB"/>
   </transform>
 <geometry shape="line" aspectRatio="11" startX="0.1914286" endX="0.1914286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.2714286" endX="0.2714286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.5000000" endX="0.5000000" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.6714286" endX="0.6714286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/><geometry shape="line" aspectRatio="11" startX="0.7514286" endX="0.7514286" startY="0.22" endY="0.78" lineColor="FFFFFF" lineWidth="0.006"/></stack><value label="MAGNETIC HEADING" size="1.9" precision="0" unit="°" visibility="vis_preflight">
         <input>magHeading</input>
@@ -844,7 +844,7 @@
       <input clear="false">stage</input>
       <output>vis_turn</output>
     </formula>
-  <formula formula="min(1,max(0,1-abs([1]+1))+max(0,1-abs([1]-2))+max(0,1-abs([1]-6)))">
+  <formula formula="max(0,1-abs([1]+1))">
     <input clear="false">stage</input>
     <output>vis_compass_v13</output>
 </formula><formula formula="max(0,min(1,([1]-[2]-5)/84))*max(0,min(1,[3]+1))">
