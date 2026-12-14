@@ -121,22 +121,22 @@
   <views>
     <view label="MEASURE">
       <info label="EARTH ROTATION" size="1.8" align="center" bold="true"/>
-      <horizontal spacing="0.7" visibility="vis_compass_v13">
+      <horizontal spacing="0.7">
   <stack weight="2">
     <geometry shape="circle" aspectRatio="1" centerX="0.5" centerY="0.5" radius="0.455" color="F8FAFC" lineColor="94A3B8" lineWidth="0.012"/>
     <scale shape="circular" aspectRatio="1" min="0" max="360" ticStep="30" minorTics="2" valueEvery="0" color="64748B" lineWidth="0.005" radius="0.43" ticLength="-0.045" minorTicLength="-0.018"/>
-    <transform originX="0.5" originY="0.5">
+    <transform originX="0.5" originY="0.5" visibility="vis_compass_v13">
       <input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
       <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.68" endX="0.5" endY="0.13" lineColor="E0473C" lineWidth="0.035"/>
     </transform>
-    <transform originX="0.5" originY="0.5"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
-      <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.13" endX="0.450" endY="0.205" lineColor="E0473C" lineWidth="0.030"/></transform><transform originX="0.5" originY="0.5"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
+    <transform originX="0.5" originY="0.5" visibility="vis_compass_v13"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
+      <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.13" endX="0.450" endY="0.205" lineColor="E0473C" lineWidth="0.030"/></transform><transform originX="0.5" originY="0.5" visibility="vis_compass_v13"><input as="rotate" min="0" max="360" mapMin="0" mapMax="-6.283185307179586">magHeading</input>
       <geometry shape="line" aspectRatio="1" startX="0.5" startY="0.13" endX="0.550" endY="0.205" lineColor="E0473C" lineWidth="0.030"/></transform><geometry shape="circle" aspectRatio="1" radius="0.035" color="334155"/>
   </stack>
   <vertical weight="3" spacing="0.6">
-    <info label="MAGNETIC NORTH" bold="true" size="1.05" align="center"/>
-    <value label="HEADING" unit="°" precision="0" size="1.4"><input>magHeading</input></value>
-    <info label="Red needle: north. Up in A, down in B." size="0.9" align="center"/>
+    <info label="Compass alignment" bold="true" size="1.05" align="center"/>
+    <value label="Heading" unit="°" precision="0" size="1.4"><input>magHeading</input></value>
+    <info label="Needle appears when aligning or turning." size="0.9" align="center"/>
   </vertical>
 </horizontal><info label="No compass reading? Align north using a separate compass." size="0.85" align="center" visibility="vis_preflight"/><info label="↑" size="3.6" align="center" bold="true" visibility="vis_arrow_up"/>
       <info label="↓" size="3.6" align="center" bold="true" visibility="vis_arrow_down"/>
@@ -187,34 +187,34 @@
       </value>
       </view>
     <view label="RESULTS">
-      <info label="EARTH ROTATION - RESULTS" size="1.35" align="center" bold="true"/>
+      <info label="Earth rotation — results" size="1.25" align="center" bold="true"/>
       <info label="Complete the measurement to see results." size="1.05" align="center" visibility="vis_preflight"/>
-      <value label="MEASURED REVERSAL" size="2.8" precision="6" unit="°/s" visibility="status">
+      <value label="Measured reversal" size="2.2" precision="6" unit="°/s" visibility="status">
         <input>dY_ready</input>
       </value>
       <separator height="0.4"/>
-      <value label="ESTIMATED LATITUDE (N or S)" size="2.1" precision="1" unit="°" visibility="vis_lat_valid">
+      <value label="Latitude estimate (N/S)" size="1.65" precision="1" unit="°" visibility="vis_lat_valid">
         <input>latEstimate</input>
       </value>
-      <info label="LATITUDE ESTIMATE UNAVAILABLE" size="1.15" align="center" visibility="vis_lat_invalid"/>
+      <info label="Latitude estimate unavailable" size="1.1" align="center" visibility="vis_lat_invalid"/>
       <info label="Approximate; hemisphere cannot be determined." size="1.0" align="center" visibility="vis_lat_valid"/>
       <separator height="0.4"/>
-      <value label="X-AXIS REVERSAL (CONTROL)" size="1.4" precision="6" unit="°/s" visibility="status">
+      <value label="x-axis control reversal" size="1.2" precision="6" unit="°/s" visibility="status">
         <input>dX</input>
       </value>
-      <value label="Z-AXIS REVERSAL (CONTROL)" size="1.4" precision="6" unit="°/s" visibility="status">
+      <value label="z-axis control reversal" size="1.2" precision="6" unit="°/s" visibility="status">
         <input>dZ</input>
       </value>
       <separator height="0.4"/>
-      <value label="MOTION CHECK" size="1.5" precision="1" visibility="status">
+      <value label="Motion check" size="1.3" precision="1" visibility="status">
         <input>motion_peak</input>
-        <map min="0" max="0.5">NO LARGE MOVEMENT</map>
-        <map min="0.50000001">⚠ POSSIBLE MOVEMENT</map>
+        <map min="0" max="0.5">No large movement</map>
+        <map min="0.50000001">⚠ Possible movement</map>
       </value>
       <info label="Motion warning is provisional; result is shown either way." size="1.0" align="center" visibility="status"/>
     </view>
     <view label="TRACE">
-      <info label="RAW GYROSCOPE · Y AXIS" size="1.25" align="center" bold="true"/>
+      <info label="Raw gyroscope · y-axis" size="1.25" align="center" bold="true"/>
       <graph label="Angular velocity" labelX="Time" unitX="s" labelY="Angular velocity" unitY="rad/s" aspectRatio="1.55" partialUpdate="true" lineWidth="1.0">
         <input axis="x">ut</input>
         <input axis="y">uy</input>
